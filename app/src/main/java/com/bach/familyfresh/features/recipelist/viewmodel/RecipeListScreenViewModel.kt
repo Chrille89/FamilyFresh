@@ -45,7 +45,7 @@ class RecipeListScreenViewModel(private val menuRepository: MenuRepository = Men
         viewModelScope.launch {
             try {
                 // Lade Rezepte OHNE Images initial (kleinen Payload)
-                val response = menuRepository.getAllRecipes(includeImages = false)
+                val response = menuRepository.getAllRecipes(true)
                 if (response.success) {
                     val responseData = response.body()
                     recipes.value = ActualMenuScreenStatus.success(responseData)
